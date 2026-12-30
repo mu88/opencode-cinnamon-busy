@@ -1,17 +1,10 @@
 # Cinnamon Busy Indicator for OpenCode Desktop
 
-Show a pulsing bar on the OpenCode button in Cinnamon's Grouped Window List while a session in the window is working. The pulse indicates activity, not a completion percentage. It disappears when no open session is working, including when a turn ends, is cancelled, or waits for input.
-
-## Requirements
-
-- OpenCode Desktop V2 with GUI plugin contract `1.22`. Tested with OpenCode Desktop `2.6.7` and Cinnamon `6.6.9`.
-- Cinnamon's Grouped Window List on X11. Native Wayland is not supported.
-- One OpenCode window per Desktop process. The plugin skips the overlay if it cannot identify a unique window for the process.
-- Bash at `/bin/bash`, `xprop`, and `flock`.
+See whether OpenCode is still working without switching back to it. The button in Cinnamon's Grouped Window List pulses while any open session in the window is working. The bar disappears when no session is working, including when a turn is cancelled or waits for input. It does not show a completion percentage.
 
 ## Install
 
-Add the package to `plugins` in your OpenCode `opencode.json(c)`. Keep any existing entries:
+Add the package to `plugins` in `~/.config/opencode/opencode.json` (or your existing `opencode.jsonc`). Keep any existing entries:
 
 ```jsonc
 {
@@ -19,16 +12,22 @@ Add the package to `plugins` in your OpenCode `opencode.json(c)`. Keep any exist
 }
 ```
 
-Enable **Cinnamon Busy Indicator** under **Settings → Extensions → Plugins** in OpenCode Desktop. The plugin requests `process` permission to run the local X11 helper. It does not send anything over the network. To disable it, turn it off there or remove the package entry from your configuration.
+In OpenCode Desktop, enable **Cinnamon Busy Indicator** under **Settings → Extensions → Plugins** and approve its `process` permission. OpenCode downloads the package from npm; the indicator itself runs locally.
 
-## Develop and release
+Start a turn and switch to another application. While OpenCode works, its panel button should show a pulsing bar.
 
-On Linux, run `npm test`. The tests use a fake `xprop` and do not open windows or require a display. No `npm install` is needed to run them.
+## If the bar doesn't appear
 
-GitHub Actions runs `npm test` and uploads the npm tarball on every branch push and manual run. Pushes to other branches publish `X.Y.Z-alpha.<run-id>.<attempt>` under npm's `alpha` tag. A commit such as `chore(release): publish` on the default branch publishes to `latest` and creates a GitHub Release. Set the version in `package.json` and `gui/plugin.toml`; the commit message does not need the version. Manual runs only build and test. Published versions are immutable; release fixes under a new version.
+- Check that the plugin is enabled and that you are using Cinnamon's **Grouped Window List** in an X11 session. Native Wayland is not supported.
+- Keep one OpenCode window per Desktop process. Multiple session tabs in that window are supported.
+- Make sure `/bin/bash`, `xprop`, and `flock` are available.
 
-The publishing job needs npm Trusted Publishing and fails before it is configured. For the first stable release, review `package.tgz` from the release run's `npm-package-*` artifact. Sign in with `npm login`, confirm the account with `npm whoami`, then publish that exact tarball with `npm publish ./package.tgz --access public` and complete npm's two-factor authentication prompt.
+Tested with OpenCode Desktop `2.6.7` and Cinnamon `6.6.9`. The plugin requires OpenCode Desktop V2 with GUI plugin contract `1.22`.
 
-Once the package exists, configure [npm Trusted Publishing](https://docs.npmjs.com/trusted-publishers/) for GitHub Actions: owner `mu88`, repository `opencode-cinnamon-busy`, workflow `release.yml`, environment `npm`, and allow `npm publish`. Rerun the release workflow. The publish action skips the already published version and the release job creates the GitHub Release. Later releases use Trusted Publishing without a stored npm token.
+## Development
+
+Run `npm test` on Linux. The tests use a fake `xprop` and do not open windows or need a display. No `npm install` is required.
+
+For a release, update the version in `package.json` and `gui/plugin.toml`. A `chore(release): publish` commit on the default branch triggers npm publication and the GitHub Release.
 
 [Do No Harm License](LICENSE.md)
