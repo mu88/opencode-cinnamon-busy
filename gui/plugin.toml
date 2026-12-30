@@ -1,0 +1,8 @@
+id = "opencode-cinnamon-busy"
+name = "Cinnamon Busy Indicator"
+version = "0.1.0"
+contract = "1.22"
+entry = "init.js"
+description = "Show activity in Cinnamon's Grouped Window List for a single OpenCode window on X11."
+os = ["linux"]
+capabilities = ["process"]

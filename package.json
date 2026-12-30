@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json.schemastore.org/package.json",
+  "name": "@mu88/opencode-cinnamon-busy",
+  "version": "0.1.0",
+  "description": "Pulsing taskbar activity indicator for OpenCode Desktop on Linux Mint Cinnamon (X11).",
+  "license": "SEE LICENSE IN LICENSE.md",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mu88/opencode-cinnamon-busy.git"
+  },
+  "keywords": ["opencode", "opencode-plugin", "cinnamon", "linux-mint", "taskbar"],
+  "type": "commonjs",
+  "exports": {
+    "./gui-experimental": "./gui/plugin.toml"
+  },
+  "files": ["gui/init.js", "gui/plugin.toml"],
+  "scripts": {
+    "test": "node --test test/indicator.test.cjs"
+  },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/"
+  }
+}

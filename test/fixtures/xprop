@@ -1,0 +1,29 @@
+#!/bin/bash
+property=_NET_WM_XAPP_PROGRESS
+if [[ $1 == -root ]]; then
+    printf '_NET_CLIENT_LIST(WINDOW): window id # %s\n' "$(<"$TEST_ROOT/windows")"
+    exit 0
+fi
+
+id=$2
+case "$3" in
+    WM_CLASS)
+        printf 'WM_CLASS(STRING) = "ai.opencode.desktop", "ai.opencode.desktop"\n'
+        pid=$TEST_PID
+        [[ $id != 0x3 ]] || pid=21
+        printf '_NET_WM_PID(CARDINAL) = %s\n' "$pid"
+        if [[ -f $TEST_ROOT/$id ]]; then
+            printf '%s(CARDINAL) = %s\n' "$property" "$(<"$TEST_ROOT/$id")"
+        else
+            printf '%s:  not found.\n' "$property"
+        fi
+        ;;
+    -f)
+        printf '%s\n' "$8" > "$TEST_ROOT/$id"
+        printf '%s\n' "$8" >> "$TEST_ROOT/$id.log"
+        ;;
+    -remove)
+        rm -- "$TEST_ROOT/$id"
+        ;;
+    *) exit 1 ;;
+esac
